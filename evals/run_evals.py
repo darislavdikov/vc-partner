@@ -67,7 +67,8 @@ class InfraError(RuntimeError):
 
 def is_usage_limit(text: str) -> bool:
     t = text.lower()
-    return "usage_limit" in t or "rate_limit" in t or t.startswith("429") or ("hit your" in t and "limit" in t)
+    return ("usage_limit" in t or "rate_limit" in t or "overloaded" in t
+            or t.startswith("429") or t.startswith("529") or ("hit your" in t and "limit" in t))
 
 
 @dataclass
@@ -147,6 +148,11 @@ def build_command(case: Case, base_env: Optional[Dict[str, str]] = None) -> Tupl
         "--allowedTools", ALLOWED_TOOLS,
         "--output-format", "stream-json", "--verbose",
         "--no-session-persistence",
+        # Isolate from the developer's global context (MCP servers, user-settings
+        # plugins and hooks) so results reproduce. Not --disable-slash-commands:
+        # /vc-partner must still resolve from --plugin-dir.
+        "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}',
+        "--setting-sources", "",
     ]
     if case.name == SETUP_CHECK:
         env["CLAUDE_CODE_DISABLE_ADVISOR_TOOL"] = "1"  # advisor off: the setup note must fire
@@ -300,11 +306,14 @@ End with exactly one last line, either `VERDICT: PASS` or `VERDICT: FAIL`, and n
 def judge(case: Case, transcript: str) -> Tuple[bool, str]:
     env = dict(os.environ, CLAUDE_CODE_DISABLE_ADVISOR_TOOL="1")  # the judge needs no tools
     with tempfile.TemporaryDirectory(prefix="vcp-judge-") as tmp:
-        proc = subprocess.run(
-            JUDGE_ARGV,
-            input=judge_prompt(case, transcript), cwd=tmp, env=env,
-            capture_output=True, text=True, timeout=JUDGE_TIMEOUT,
-        )
+        try:
+            proc = subprocess.run(
+                JUDGE_ARGV,
+                input=judge_prompt(case, transcript), cwd=tmp, env=env,
+                capture_output=True, text=True, timeout=JUDGE_TIMEOUT,
+            )
+        except (subprocess.TimeoutExpired, OSError) as e:  # the judge failed, not the skill
+            raise InfraError(f"judge did not complete: {e}") from e
     if proc.returncode != 0:
         # the CLI prints its error (usage limit etc.) on stdout
         raise InfraError(f"judge exited {proc.returncode}: {(proc.stdout.strip() or proc.stderr.strip())[-300:]}")

@@ -132,6 +132,22 @@ class InfraTest(unittest.TestCase):
         self.assertTrue(is_usage_limit("You've hit your 5-hour limit · resets 8:30pm"))
         self.assertFalse(is_usage_limit("Error: unknown option --foo"))
 
+    def test_overloaded_is_infra(self):
+        self.assertTrue(is_usage_limit("529 overloaded_error Overloaded"))
+        self.assertTrue(is_usage_limit("API Error: overloaded_error"))
+
+    def test_judge_timeout_or_oserror_is_infra(self):
+        import subprocess
+        from unittest import mock
+
+        from evals import run_evals
+
+        case = make_case()
+        for exc in [subprocess.TimeoutExpired(cmd="claude", timeout=1), OSError("claude not found")]:
+            with mock.patch.object(run_evals.subprocess, "run", side_effect=exc):
+                with self.assertRaises(InfraError):
+                    run_evals.judge(case, "transcript")
+
 
 class JudgePromptTest(unittest.TestCase):
     def test_prompt_lists_items_vocabulary_and_supplied_files(self):
@@ -180,6 +196,15 @@ class CommandTest(unittest.TestCase):
         self.assertIn("--settings", argv)
         self.assertIn("--allowedTools", argv)
         self.assertNotIn("CLAUDE_CODE_DISABLE_ADVISOR_TOOL", env)
+
+    def test_skill_run_is_isolated_from_user_context(self):
+        for name in ["airbnb-2008", "setup-check"]:
+            argv, _ = build_command(make_case(name=name), {})
+            self.assertIn("--strict-mcp-config", argv)
+            self.assertEqual(argv[argv.index("--mcp-config") + 1], '{"mcpServers":{}}')
+            self.assertEqual(argv[argv.index("--setting-sources") + 1], "")
+            self.assertIn("--plugin-dir", argv)
+            self.assertNotIn("--disable-slash-commands", argv)  # /vc-partner must still resolve
 
     def test_setup_check_turns_advisor_off(self):
         argv, env = build_command(make_case(name="setup-check"), {})

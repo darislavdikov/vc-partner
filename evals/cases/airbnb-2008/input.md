@@ -34,4 +34,8 @@
 
 **Founder:** Couchsurfing, but that's free and kind of a backpacker thing. Craigslist has sublets, but it's sketchy and there are no reviews or payments. Hotels obviously.
 
+**AI:** Has anyone booked when there was no event?
+
+**Founder:** A few, which surprised us. After the conference, eleven people emailed asking to book a room in an ordinary week: a nurse doing a six-week placement, two couples on holiday who said hotels felt soulless, a guy visiting his daughter. Two hosts from the conference weekend asked to keep their listing up all year because the extra money paid half their rent. Every big city has spare rooms and sofas sitting empty most nights, and every city has travellers. If we're right that a share of travellers would rather stay with a local, this is a slice of all travel accommodation, not of conferences. Events are just where a stranger's spare room is the only option, so people try it for the first time.
+
 **Founder:** Main thing I want to know: is this a real company or a side project for conference weekends?

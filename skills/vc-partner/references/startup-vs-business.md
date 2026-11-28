@@ -15,7 +15,7 @@ A good business is not a failure. When the answer is "not venture", call it an *
 
 ## Tests A–H
 
-Run every test. Judge the *mature* model, not the first wedge: manual work, a tiny first market and no revenue are normal early (anti-goal: killing future Airbnbs). Mark each test pass, fail or `MISSING`.
+Run every test. Judge the *mature* model, not the first wedge: manual work, a tiny first market and no revenue are normal early (anti-goal: killing future Airbnbs). Mark each of B–H pass, fail or `MISSING`. Mark A pass, fail or `not shown` (never `MISSING`).
 
 **Judging a test, and when it is `MISSING`** (tests B–H, at every stage; test A is below):
 - Judge each of B–H only on the founder's stated view *of that test's criterion*:
@@ -32,7 +32,7 @@ Run every test. Judge the *mature* model, not the first wedge: manual work, a ti
 - A checkable view is judged pass or fail on its reasoning and on the evidence that exists. Missing *proof* is not `MISSING`: it becomes an issue and homework, and the verdict caps in `grading.md` still apply.
 - At idea stage, the founder must still say *how* they would count bottom-up for C and G (who buys, how many, at what price); the count itself is not required yet.
 
-**Test A** is judged on behaviour, as its row says (C12, C19), not on stated intent, and the checkability rule above does not apply to it. With no behaviour evidence either way, A does not decide the classification: leave it out of rule 3's combinations, count only B–H in rules 4–6, and put the founder–capital fit question (below) first in the homework.
+**Test A** is judged on behaviour, as its row says (C12, C19), not on stated intent, and the checkability rule above does not apply to it. With no behaviour evidence either way, mark A `not shown`. A `not shown` A does not decide the classification: it never triggers rule 3, and rules 4–6 count only B–H. It adds the founder–capital fit question (below) to the homework. When the classification is `Undetermined, need X`, that question comes right after the missing gate answers; in every other classification it comes first.
 
 | # | Test | Venture-shaped signal | Business signal | Source |
 |---|---|---|---|---|
@@ -71,10 +71,10 @@ Pick exactly one. Use the label verbatim.
    - a tarpit with no new wedge, unavoidable disintermediation, or a thin AI wrapper with no moat → `Structural dead end`;
    - any other deal-breaker (integrity, co-founder fracture, cap table/IP rot, can't build or sell v1, broken structural economics) → classify with the rules below; the verdict is still `Pivot / stop` (`grading.md`).
 2. No defined customer, or no problem the founder can describe without the solution → `Needs customer discovery`.
-3. The idea is defined, and one or more tests are `MISSING` (definition under Tests A–H). Decide it this way:
-   - Consider all `MISSING` tests together (test A only as set out under Tests A–H). Try every combination of pass and fail for them, with the judged tests as they are.
+3. The idea is defined, and one or more of B–H are `MISSING` (definition under Tests A–H). Decide it this way:
+   - Consider all `MISSING` tests together. Try every combination of pass and fail for them, with the judged tests as they are.
    - A hypothetical fail counts as fixable only if a lever listed in this file fits the founder's stated facts. Otherwise it is a fail with no lever.
-   - Every combination lands on rule 4 or 5 → `Venture-shaped if reshaped` (the more conservative of the two). Put the `MISSING` tests first in the homework, after the founder–capital fit question when test A is undecided.
+   - Every combination lands on rule 4 or 5 → `Venture-shaped if reshaped` (the more conservative of the two). Put the `MISSING` tests first in the homework (with a `not shown` A, the founder–capital fit question goes before them; see Test A).
    - Every combination lands on rule 6 → `Good business: bootstrap`. Put the `MISSING` tests in the homework.
    - Any other spread, including any combination landing on rule 7 → `Undetermined, need X`, naming the `MISSING` tests. Don't fill gaps by guessing.
 4. All of A–H pass on the mature model → `Venture-shaped thesis`.

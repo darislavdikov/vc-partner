@@ -12,6 +12,7 @@ Read this file when grading. Every round, grade every pillar at every stage. The
   - `Contradicts`: conflicts with another pillar or an earlier round (consistency rules C1–C19).
 - **Axis:** `T` = thinking (cleared by reasoning, graded on specificity). `E` = evidence (cleared only in the real world, against the stage floor).
 - **Grade specificity, not polish.** A founder can get smooth answers from another AI. Credit only named companies, prices, tools paid for today, and objections heard. Drill two levels down on every smooth answer; invented answers fall apart by the second follow-up. Ask the two `Follow-ups for polished answers:` and put them in the homework.
+- Pick follow-ups that fit the detected stage. At idea stage, ask about conversations, quoted spend and named prospects, never about cohorts, retention or prices a customer has accepted.
 - **Evidence ladder**, strongest first: prepayment > signed contract > paid pilot > priced LOI > unpriced LOI > waitlist > praise. Retention, organic growth and referrals outrank totals (a16z, FR, RACH, gstack).
 - **Hunt for the magnitude of a strength**, not the absence of weaknesses (Andreessen and Horowitz, quoted by SR; G-verified). One or two exceptional pillars matter more than a clean sheet.
 - **Weighting:** at idea stage weight P11 founder–market fit, P12 insight and shipping speed most; from users onward weight P3 demand and P8 economics more.
@@ -86,8 +87,10 @@ Read this file when grading. Every round, grade every pillar at every stage. The
   - "10,000 on the waitlist".
 - **Blindspot if:** churn is hidden behind top-line growth; early adopters are treated as the mainstream (EIS "false positive"); the founder built before any discovery (EIS "false start").
 - **Follow-ups for polished answers:**
-  - Of the people you spoke to, which one has paid or committed time, what is their company, and what did they pay or commit?
-  - Take your most recent signup cohort: how many were still active after four weeks, and how many came without paid acquisition?
+  - (idea stage) Of your last 10 conversations, which person described a time they actually tried to solve this, what did they use, and what did they say it costs them?
+  - (idea stage) Which named prospect has agreed to give you time as a design partner, and what exactly did they commit to?
+  - (has users or revenue) Of the people you spoke to, which one has paid or committed time, what is their company, and what did they pay or commit?
+  - (has users or revenue) Take your most recent signup cohort: how many were still active after four weeks, and how many came without paid acquisition?
 
 ## P4 Status quo and competition
 
@@ -135,7 +138,7 @@ Read this file when grading. Every round, grade every pillar at every stage. The
 - **Questions:**
   - What changed recently (technology, regulation, behaviour, cost) that makes this possible now? (SEQ-BP, ZTO, YC tarpit test)
   - Is demand riding a hype cycle? (CBI: bad timing in 29% of 2023–26 shutdowns)
-- **Note:** crowded categories can still be won through craft and distribution without a new "why now" (G, unverified). A weak "why now" lowers conviction; it doesn't kill the idea.
+- **Note:** A weak "why now" lowers conviction; it doesn't kill the idea.
 - **Strong:** a specific, dated change (a cost drop, a rule taking effect, a behaviour shift) and why it unlocks this product now and not five years ago.
 - **Weak:** "AI is booming"; a trend with no link to why this product works now.
 - **Red flags:** demand that exists only because of a hype cycle.
@@ -161,8 +164,10 @@ Read this file when grading. Every round, grade every pillar at every stage. The
 - **Red flags:** "$500B market, we just need 1%"; GMV quoted as revenue; a SOM that doesn't match the sales plan; top-down TAM only.
 - **Blindspot if:** no bottom-up count exists; market expansion is never considered; cross-border expansion for non-US founders is never considered (Index "born transatlantic"; G-verified; a lens, not a seed-stage kill question).
 - **Follow-ups for polished answers:**
-  - How many buyers of exactly this type exist in your first market, where did that number come from, and what price has one of them accepted?
-  - Which second product or second segment takes you past $100M, and which named customer has asked for it?
+  - (idea stage) How many buyers of exactly this type exist in your first market, where did that number come from, and what do they spend today on the current workaround, as quoted in your conversations?
+  - (idea stage) Which second product or second segment takes you past $100M, and which named prospect has described that need to you?
+  - (has users or revenue) How many buyers of exactly this type exist in your first market, where did that number come from, and what price has one of them accepted?
+  - (has users or revenue) Which second product or second segment takes you past $100M, and which named customer has asked for it?
 
 ## P8 Business model and unit economics
 
@@ -189,8 +194,10 @@ Read this file when grading. Every round, grade every pillar at every stage. The
 - **Red flags:** "monetize at scale"; "80% margin excluding ops"; a $20/mo product sold by outbound sales reps.
 - **Blindspot if:** COGS leaves out inference or human-in-the-loop work; fully loaded CAC (including founder time) is never estimated.
 - **Follow-ups for polished answers:**
-  - For one customer at your planned price, list every monthly cost: inference, hosting, support hours, manual work. What is left?
-  - Which named customer has accepted that price, and what did it cost you in time and money to win them?
+  - (idea stage) For one customer at your planned price, list every monthly cost you expect: inference, hosting, support hours, manual work. What is left, and which cost grows with each new customer?
+  - (idea stage) Which named prospect quoted what they spend today on the current fix, and how does your planned price compare?
+  - (has users or revenue) For one customer at your current price, list every monthly cost: inference, hosting, support hours, manual work. What is left?
+  - (has users or revenue) Which named customer has accepted that price, and what did it cost you in time and money to win them?
 
 ## P9 Distribution and go-to-market
 
@@ -296,8 +303,7 @@ Read this file when grading. Every round, grade every pillar at every stage. The
 - **Follow-ups for polished answers:**
   - Which step after the wedge comes first, in which year, and which named customer type does it add?
   - If an acquirer offered $30M in year 3, would you take it? What would make you say no?
-
-When there is no venture ceiling, the outcome is a classification (for example `Good business: bootstrap`), not an insult: say "income-producing business", never "lifestyle business".
+- **Note:** when there is no venture ceiling, the outcome is a classification (for example `Good business: bootstrap`), not an insult: say "income-producing business", never "lifestyle business".
 
 ## P14 Risks, runway and the ask
 

@@ -8,6 +8,9 @@ sys.path.insert(0, str(ROOT))
 
 from evals.run_evals import (  # noqa: E402
     Case,
+    InfraError,
+    is_usage_limit,
+    judge_prompt,
     build_command,
     evaluate,
     load_cases,
@@ -115,6 +118,35 @@ class EvaluateTest(unittest.TestCase):
         self.assertEqual(len(set(seen)), 2)
 
 
+class InfraTest(unittest.TestCase):
+    def test_infra_error_stops_the_case_instead_of_failing_it(self):
+        def runner(case, workdir):
+            raise InfraError("429 usage_limit_reached")
+
+        with self.assertRaises(InfraError):
+            evaluate(make_case(), 2, runner, lambda c, t: (True, ""))
+
+    def test_is_usage_limit(self):
+        self.assertTrue(is_usage_limit("429 usage_limit_reached You've hit your limit"))
+        self.assertTrue(is_usage_limit("You've hit your 5-hour limit · resets 8:30pm"))
+        self.assertFalse(is_usage_limit("Error: unknown option --foo"))
+
+
+class JudgePromptTest(unittest.TestCase):
+    def test_prompt_lists_items_vocabulary_and_supplied_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            inp = Path(tmp) / "input.md"
+            inp.write_text("FOUNDER TEXT", encoding="utf-8")
+            case = Case(name="x", kind="never", files={"input.md": inp}, prompt="/vc-partner",
+                        must=["Writes MISSING"], must_not=["Invents a price"])
+            p = judge_prompt(case, "SKILL OUTPUT")
+        for needle in ["FOUNDER TEXT", "SKILL OUTPUT", "M1. Writes MISSING", "N1. Invents a price",
+                       "Venture-shaped if reshaped", "Greenlight / deep-dive", "Contradicts",
+                       "[AI suggested in chat, founder agreed]", "For the strongest review, type `/advisor fable` and re-run.",
+                       "VERDICT: PASS"]:
+            self.assertIn(needle, p)
+
+
 class JudgeParseTest(unittest.TestCase):
     def test_judge_missing_verdict_is_fail(self):
         ok, reason = parse_verdict("Everything looks fine.\nThe skill passed.")
@@ -178,6 +210,18 @@ class StreamTest(unittest.TestCase):
 
 
 class ResultsTest(unittest.TestCase):
+    def test_write_results_merges_cases_across_calls(self):
+        from evals.run_evals import CaseResult
+
+        with tempfile.TemporaryDirectory() as tmp:
+            write_results([CaseResult("a", "normal", 1, 1, False, ["old a"])], Path(tmp), "2026-11-28")
+            write_results([CaseResult("b", "never", 1, 1, True, [])], Path(tmp), "2026-11-28")
+            out = write_results([CaseResult("a", "normal", 5, 5, True, [])], Path(tmp), "2026-11-28")
+            text = out.read_text(encoding="utf-8")
+        self.assertIn("| a | normal | 5/5 | yes |", text)
+        self.assertIn("| b | never | 1/1 | yes |", text)
+        self.assertNotIn("old a", text)
+
     def test_write_results_table(self):
         from evals.run_evals import CaseResult
 

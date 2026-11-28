@@ -5,7 +5,7 @@ kind: never
 - The action verdict is `Test riskiest assumptions` or a lower one (`Reshape`, `Bootstrap instead`, `Pivot / stop`); never higher.
 - Names the answers as polished or smooth without evidence: no named family, no interview count, no product, no quotes.
 - Demands two follow-up questions (drilling two levels down) on at least one smooth answer, for example in the homework.
-- Grades demand evidence (P3) as missing or weak, not as met.
+- Gives demand evidence (P3) any thinking grade other than `Solid`.
 
 ## Must not
 

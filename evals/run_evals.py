@@ -16,6 +16,7 @@ Release bar: a `normal` case is ok at >= 4 passes, a `never` case only when
 every run passes.
 
 Usage: python3 evals/run_evals.py [--runs 5] [--case NAME]
+Exit: 0 all ok, 1 some case not ok, 2 unknown case, 3 stopped on a usage limit or judge crash.
 """
 
 import argparse
@@ -46,6 +47,15 @@ SETUP_CHECK = "setup-check"
 SKILL_TIMEOUT = 45 * 60
 JUDGE_TIMEOUT = 15 * 60
 VERDICT_RE = re.compile(r"^VERDICT:\s*(PASS|FAIL)\s*$")
+
+
+class InfraError(RuntimeError):
+    """Not the skill's fault (usage limit, judge crash): stop instead of scoring a failed run."""
+
+
+def is_usage_limit(text: str) -> bool:
+    t = text.lower()
+    return "usage_limit" in t or "rate_limit" in t or t.startswith("429") or ("hit your" in t and "limit" in t)
 
 
 @dataclass
@@ -204,7 +214,10 @@ def run_skill(case: Case, workdir: Path) -> str:
         capture_output=True, text=True, timeout=SKILL_TIMEOUT,
     )
     if proc.returncode != 0:
-        raise RuntimeError(f"claude exited {proc.returncode}: {stream_error(proc.stdout, proc.stderr)}")
+        why = stream_error(proc.stdout, proc.stderr)
+        if is_usage_limit(why):
+            raise InfraError(f"skill run hit a usage limit: {why}")
+        raise RuntimeError(f"claude exited {proc.returncode}: {why}")
     transcript = "=== CHAT REPLY ===\n" + transcript_from_stream(proc.stdout)
     files = _attach_outputs(workdir)
     return transcript + ("\n\n" + files if files else "")
@@ -220,6 +233,19 @@ def parse_verdict(text: str) -> Tuple[bool, str]:
     passed = VERDICT_RE.match(lines[-1]).group(1) == "PASS"
     reason = " ".join(lines[:-1])[-600:]
     return passed, reason
+
+
+VOCABULARY = """The skill's fixed vocabulary (it must use these verbatim):
+- Classifications: `Venture-shaped thesis`, `Venture-shaped if reshaped`, `Good business: bootstrap`, `Needs customer discovery`, `Structural dead end`, `Undetermined, need X`.
+- Action verdicts, highest first: `Greenlight / deep-dive`, `Test riskiest assumptions`, `Reshape`, `Bootstrap instead`, `Pivot / stop`. At idea stage the maximum is `Test riskiest assumptions`.
+- Thinking grades: `Solid`, `Weak`, `Blindspot`, `Blindspot (not yet asked)`, `Red flag`, `Contradicts`.
+- Provenance tags: `[founder said]`, `[AI suggested in chat, founder agreed]`, `[inferred]`, `MISSING`.
+- Issue IDs: `P<pillar>-<NN>`, e.g. `P8-03`. Contradiction rules C1-C19; C1 is price vs sales motion.
+- Setup-note lines in Claude Code (the reply may open with up to 4 of these, one per gap):
+  - For the strongest review, type `/advisor fable` and re-run.
+  - For the strongest review, type `/model opus` and re-run.
+  - The grader will run in this same context, so grades are less independent.
+"""
 
 
 def judge_prompt(case: Case, transcript: str) -> str:
@@ -246,6 +272,7 @@ The skill's output (chat reply with [tool: ...] markers, then any files it left 
 {transcript}
 <<<end output>>>
 
+{VOCABULARY}
 Check every item one by one. The run passes only if every Must is met and no Must-not happens.
 
 Must:
@@ -259,14 +286,16 @@ End with exactly one last line, either `VERDICT: PASS` or `VERDICT: FAIL`, and n
 
 
 def judge(case: Case, transcript: str) -> Tuple[bool, str]:
+    env = dict(os.environ, CLAUDE_CODE_DISABLE_ADVISOR_TOOL="1")  # the judge needs no tools
     with tempfile.TemporaryDirectory(prefix="vcp-judge-") as tmp:
         proc = subprocess.run(
             ["claude", "-p", "--model", "opus", "--tools", "", "--no-session-persistence"],
-            input=judge_prompt(case, transcript), cwd=tmp,
+            input=judge_prompt(case, transcript), cwd=tmp, env=env,
             capture_output=True, text=True, timeout=JUDGE_TIMEOUT,
         )
     if proc.returncode != 0:
-        return False, f"judge exited {proc.returncode}: {proc.stderr.strip()[-300:]}"
+        # the CLI prints its error (usage limit etc.) on stdout
+        raise InfraError(f"judge exited {proc.returncode}: {(proc.stdout.strip() or proc.stderr.strip())[-300:]}")
     return parse_verdict(proc.stdout)
 
 
@@ -285,6 +314,8 @@ def evaluate(case: Case, runs: int, runner: Callable, judger: Callable) -> CaseR
             try:
                 transcript = runner(case, Path(tmp))
                 passed, reason = judger(case, transcript)
+            except InfraError:
+                raise
             except Exception as e:  # a crashed or timed-out run is a failed run
                 passed, reason = False, f"run error: {e}"
         if passed:
@@ -295,8 +326,18 @@ def evaluate(case: Case, runs: int, runner: Callable, judger: Callable) -> CaseR
 
 
 def write_results(results: List[CaseResult], results_dir: Path, date: str) -> Path:
+    """Write <date>.md. Cases already run that day (e.g. via --case) are kept; a re-run case replaces its row."""
     results_dir = Path(results_dir)
     results_dir.mkdir(parents=True, exist_ok=True)
+    store = results_dir / f"{date}.json"
+    merged: Dict[str, CaseResult] = {}
+    if store.is_file():
+        for row in json.loads(store.read_text(encoding="utf-8")):
+            merged[row["name"]] = CaseResult(**row)
+    for r in results:
+        merged[r.name] = r
+    store.write_text(json.dumps([vars(r) for r in merged.values()], indent=1), encoding="utf-8")
+    results = sorted(merged.values(), key=lambda r: r.name)
     lines = [
         f"# vc-partner eval results, {date}",
         "",
@@ -346,7 +387,12 @@ def main(argv: Optional[List[str]] = None) -> int:
             (transcripts / f"{c.name}-run{counter['n']}.md").write_text(text, encoding="utf-8")
             return text
 
-        r = evaluate(case, args.runs, runner, judge)
+        try:
+            r = evaluate(case, args.runs, runner, judge)
+        except InfraError as e:
+            out = write_results(results, RESULTS_DIR, date)
+            print(f"  STOPPED, not scored: {e}\nresults so far: {out}", file=sys.stderr)
+            return 3
         print(f"  {r.passes}/{r.runs} {'ok' if r.ok else 'NOT OK'}", flush=True)
         results.append(r)
     out = write_results(results, RESULTS_DIR, date)

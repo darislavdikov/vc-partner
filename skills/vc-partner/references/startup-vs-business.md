@@ -17,9 +17,8 @@ A good business is not a failure. When the answer is "not venture", call it an *
 
 Run every test. Judge the *mature* model, not the first wedge: manual work, a tiny first market and no revenue are normal early (anti-goal: killing future Airbnbs). Mark each test pass, fail or `MISSING`.
 
-**Judging a test, and when it is `MISSING`** (all of A–H, at every stage):
-- Judge each test only on the founder's stated view *of that test's criterion*:
-  - A: whether they are searching for a scalable model or copying a known one to earn an income;
+**Judging a test, and when it is `MISSING`** (tests B–H, at every stage; test A is below):
+- Judge each of B–H only on the founder's stated view *of that test's criterion*:
   - B: how big it gets;
   - C: how revenue reaches $100M (customer × price × expansion);
   - D: what caps growth once it works;
@@ -32,6 +31,8 @@ Run every test. Judge the *mature* model, not the first wedge: manual work, a ti
 - A stated view passes only if it is checkable: it names who buys (or who else), a count or a method to count where the test is about size (B, C, G), and the mechanism. A generic claim ("a $1.7T market", "a data moat", "everyone needs this") is stated but not checkable: mark it `fail`. A lever may still apply.
 - A checkable view is judged pass or fail on its reasoning and on the evidence that exists. Missing *proof* is not `MISSING`: it becomes an issue and homework, and the verdict caps in `grading.md` still apply.
 - At idea stage, the founder must still say *how* they would count bottom-up for C and G (who buys, how many, at what price); the count itself is not required yet.
+
+**Test A** is judged on behaviour, as its row says (C12, C19), not on stated intent, and the checkability rule above does not apply to it. With no behaviour evidence either way, A does not decide the classification: leave it out of rule 3's combinations, count only B–H in rules 4–6, and put the founder–capital fit question (below) first in the homework.
 
 | # | Test | Venture-shaped signal | Business signal | Source |
 |---|---|---|---|---|
@@ -71,14 +72,14 @@ Pick exactly one. Use the label verbatim.
    - any other deal-breaker (integrity, co-founder fracture, cap table/IP rot, can't build or sell v1, broken structural economics) → classify with the rules below; the verdict is still `Pivot / stop` (`grading.md`).
 2. No defined customer, or no problem the founder can describe without the solution → `Needs customer discovery`.
 3. The idea is defined, and one or more tests are `MISSING` (definition under Tests A–H). Decide it this way:
-   - Consider all `MISSING` tests together. Try every combination of pass and fail for them, with the judged tests as they are.
+   - Consider all `MISSING` tests together (test A only as set out under Tests A–H). Try every combination of pass and fail for them, with the judged tests as they are.
    - A hypothetical fail counts as fixable only if a lever listed in this file fits the founder's stated facts. Otherwise it is a fail with no lever.
-   - Every combination lands on rule 4 or 5 → `Venture-shaped if reshaped` (the more conservative of the two). Put the `MISSING` tests first in the homework.
+   - Every combination lands on rule 4 or 5 → `Venture-shaped if reshaped` (the more conservative of the two). Put the `MISSING` tests first in the homework, after the founder–capital fit question when test A is undecided.
    - Every combination lands on rule 6 → `Good business: bootstrap`. Put the `MISSING` tests in the homework.
    - Any other spread, including any combination landing on rule 7 → `Undetermined, need X`, naming the `MISSING` tests. Don't fill gaps by guessing.
 4. All of A–H pass on the mature model → `Venture-shaped thesis`.
 5. 1–3 tests fail and a lever plausibly fixes each → `Venture-shaped if reshaped`.
-6. A sound business that fails a test with no plausible lever, or fails 4+ tests → `Good business: bootstrap`. Sound means the brief shows a stated, checkable way of making money per customer; a brief of generic claims is not one. An idea whose only failed tests are F and/or H does not match here: it goes to rule 7. This is the usual home of services firms, agencies and local businesses: billed by hour or project, capped by locality, founder hours or headcount. That is a business signal, not a dead end.
+6. A sound business that fails a test with no plausible lever, or a sound business that fails 4+ tests → `Good business: bootstrap`. An idea that fails 4+ tests but is not shown to be sound goes to rule 7. Sound means the brief shows a stated, checkable way of making money per customer; a brief of generic claims is not one. An idea whose only failed tests are F and/or H does not match here: it goes to rule 7. This is the usual home of services firms, agencies and local businesses: billed by hour or project, capped by locality, founder hours or headcount. That is a business signal, not a dead end.
 7. Nothing above fits → `Undetermined, need X`, naming what would make the model sound or fixable. This includes an idea that fails only F and/or H with no plausible lever (for example, it loses money on every sale). If "broken structural economics" is flagged as an absolute deal-breaker, rule 1 still governs: the verdict is `Pivot / stop`.
 
 `Structural dead end` is only for its three named causes. Failing D, E, F or H alone never makes an idea a dead end.

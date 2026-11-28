@@ -12,7 +12,7 @@ Evidence floor: <met | not met | evidence = 0> (because: <one line>)
 ... one row for each of P1–P14 ...
 
 ### Gate (tests A–H)
-| Test | Result (pass / fail / MISSING) | Why: the founder's line on this test's criterion, quoted with its provenance tag (or `none stated`) |
+| Test | Result (pass / fail / MISSING) | Why: the founder's line on this test's criterion, quoted with its provenance tag (or `none stated`); for A, the behaviour (C12, C19) |
 |---|---|---|
 ... one row for each of A–H ...
 

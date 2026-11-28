@@ -160,7 +160,7 @@ def find_banned_phrases(text: str) -> list[str]:
     return [
         p
         for p in BANNED_PHRASES
-        if re.search(r"(?<!\w)%s(?!\w)" % re.escape(p), text, re.I)
+        if re.search(r"(?<!\w)%s(?!\w)" % re.escape(p).replace(r"\ ", r"\s+"), text, re.I)
     ]
 
 

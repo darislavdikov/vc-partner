@@ -154,6 +154,10 @@ class LintTest(unittest.TestCase):
         self.assertError(errors, "that could work")
         self.assertError(errors, "templates/memo.md")
 
+    def test_banned_phrase_across_line_wrap(self):
+        self.write("templates/memo.md", self.read("templates/memo.md") + "\nThat could\nwork.\n")
+        self.assertError(lint(self.skill), "that could work")
+
     def test_banned_phrase_whole_phrase_only(self):
         self.write("templates/memo.md", self.read("templates/memo.md") + "\nUninterestingly flat.\n")
         self.assertEqual(lint(self.skill), [])

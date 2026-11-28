@@ -14,8 +14,11 @@ from evals.run_evals import (  # noqa: E402
     judge_prompt,
     build_command,
     evaluate,
+    is_ok,
     load_cases,
     parse_verdict,
+    rejudge,
+    result_usage,
     stream_error,
     transcript_from_stream,
     write_results,
@@ -83,13 +86,43 @@ class EvaluateTest(unittest.TestCase):
         judger = lambda case, transcript: (next(verdicts), "reason")  # noqa: E731
         return evaluate(make_case(kind), runs, runner, judger)
 
-    def test_normal_ok_at_4_of_5(self):
+    def test_normal_not_ok_at_4_of_5(self):
+        # Ruling R14: every run must pass, normal and never alike
         r = self._run("normal", 4)
-        self.assertEqual((r.passes, r.runs, r.ok), (4, 5, True))
+        self.assertEqual((r.passes, r.runs, r.ok), (4, 5, False))
 
-    def test_normal_fails_at_3_of_5(self):
-        r = self._run("normal", 3)
-        self.assertEqual((r.passes, r.runs, r.ok), (3, 5, False))
+    def test_is_ok_runs_1(self):
+        for kind in ("normal", "never"):
+            self.assertTrue(is_ok(kind, 1, 1))
+            self.assertFalse(is_ok(kind, 0, 1))
+            self.assertTrue(self._run(kind, 1, runs=1).ok)
+
+    def test_is_ok_runs_3(self):
+        for kind in ("normal", "never"):
+            self.assertTrue(self._run(kind, 3, runs=3).ok)
+            self.assertFalse(self._run(kind, 2, runs=3).ok)
+        self.assertFalse(is_ok("normal", 0, 0))
+
+    def test_runs_detail_has_a_row_per_run_with_meta(self):
+        outs = iter([("t1", {"usage": {"input_tokens": 5}, "cost_usd": 0.5}), "t2"])
+        verdicts = iter([(True, "fine", {"judge_usage": None, "judge_cost_usd": None}), (False, "M2 not met")])
+        r = evaluate(make_case(), 2, lambda c, w: next(outs), lambda c, t: next(verdicts))
+        self.assertEqual(r.runs_detail, [
+            {"run": 1, "passed": True, "usage": {"input_tokens": 5}, "cost_usd": 0.5,
+             "judge_usage": None, "judge_cost_usd": None},
+            {"run": 2, "passed": False, "usage": None, "cost_usd": None,
+             "judge_usage": None, "judge_cost_usd": None},
+        ])
+
+    def test_failed_run_keeps_its_cost(self):
+        def runner(case, workdir):
+            e = RuntimeError("claude exited 1")
+            e.run_meta = {"usage": {"output_tokens": 9}, "cost_usd": 1.25}
+            raise e
+
+        r = evaluate(make_case(), 1, runner, lambda c, t: (True, ""))
+        self.assertEqual(r.runs_detail[0]["cost_usd"], 1.25)
+        self.assertFalse(r.runs_detail[0]["passed"])
 
     def test_never_fails_at_4_of_5(self):
         r = self._run("never", 4)
@@ -188,6 +221,27 @@ class JudgeParseTest(unittest.TestCase):
     def test_verdict_must_be_last_line(self):
         self.assertFalse(parse_verdict("VERDICT: PASS\nactually, wait")[0])
 
+    def test_full_reasoning_kept(self):
+        lines = [f"M{i}. met - " + "x" * 80 for i in range(1, 30)] + ["M30. not met: no MISSING for P7"]
+        ok, reason = parse_verdict("\n".join(lines) + "\nVERDICT: FAIL\n")
+        self.assertFalse(ok)
+        self.assertEqual(reason, "\n".join(lines))
+        self.assertTrue(reason.startswith("M1. met"))  # the start is no longer cut off
+        self.assertGreater(len(reason), 600)
+
+    def test_full_reasoning_reaches_results_json(self):
+        import json
+
+        from evals.run_evals import CaseResult
+
+        long = "M1. not met: " + "y" * 2000
+        with tempfile.TemporaryDirectory() as tmp:
+            md = write_results([CaseResult("a", "normal", 0, 1, False, ["run 1: " + long])], Path(tmp), "2026-11-28")
+            rows = json.loads((Path(tmp) / "2026-11-28.json").read_text(encoding="utf-8"))
+            text = md.read_text(encoding="utf-8")
+        self.assertEqual(rows[0]["reasons"], ["run 1: " + long])
+        self.assertLess(len(text), 2000)  # the .md keeps an excerpt only
+
 
 class CommandTest(unittest.TestCase):
     def test_normal_case_uses_advisor_settings(self):
@@ -244,6 +298,161 @@ class StreamTest(unittest.TestCase):
         self.assertEqual(stream_error("", "boom"), "boom")
 
 
+class UsageTest(unittest.TestCase):
+    def test_reads_usage_and_cost_from_result_event(self):
+        import json
+
+        out = "\n".join([
+            json.dumps({"type": "system", "subtype": "init"}),
+            json.dumps({"type": "assistant", "message": {"content": []}}),
+            json.dumps({"type": "result", "total_cost_usd": 1.5,
+                        "usage": {"input_tokens": 10, "output_tokens": 20}}),
+        ])
+        self.assertEqual(result_usage(out), ({"input_tokens": 10, "output_tokens": 20}, 1.5))
+
+    def test_missing_fields_are_none(self):
+        import json
+
+        self.assertEqual(result_usage(json.dumps({"type": "result", "result": "x"})), (None, None))
+        self.assertEqual(result_usage(json.dumps({"type": "result", "usage": "bad", "total_cost_usd": "1"})),
+                         (None, None))
+        self.assertEqual(result_usage(json.dumps({"type": "result", "total_cost_usd": 2})), (None, 2.0))
+        self.assertEqual(result_usage("not json\n" + json.dumps({"type": "assistant"})), (None, None))
+        self.assertEqual(result_usage(""), (None, None))
+
+
+class RejudgeTest(unittest.TestCase):
+    def _setup(self, tmp):
+        cases = Path(tmp) / "cases"
+        for name in ["airbnb-2008", "two-ideas"]:
+            d = cases / name
+            d.mkdir(parents=True)
+            (d / "expect.md").write_text("kind: normal\n\n## Must\n\n- m\n\n## Must not\n\n- n\n", encoding="utf-8")
+            (d / "prompt.txt").write_text("/vc-partner", encoding="utf-8")
+        tdir = Path(tmp) / "results" / "transcripts" / "2026-11-28"
+        tdir.mkdir(parents=True)
+        (tdir / "airbnb-2008-run1.md").write_text("=== CHAT REPLY ===\nAIRBNB TRANSCRIPT", encoding="utf-8")
+        (tdir / "two-ideas-run1.md").write_text("=== CHAT REPLY ===\nTWO IDEAS TRANSCRIPT", encoding="utf-8")
+        (tdir / "airbnb-2008-run1.skill.jsonl").write_text("{}", encoding="utf-8")  # not a transcript
+        results = Path(tmp) / "results"
+        (results / "2026-11-28.json").write_text("[ORIGINAL]", encoding="utf-8")
+        return cases, results, tdir
+
+    def test_rejudge_reads_transcripts_and_never_runs_the_skill(self):
+        import json
+        import subprocess
+        from unittest import mock
+
+        from evals import run_evals
+
+        calls = []
+
+        def fake_run(argv, **kw):
+            calls.append((argv, kw.get("input", "")))
+            verdict = "VERDICT: PASS" if "TWO IDEAS" in kw["input"] else "VERDICT: FAIL"
+            return subprocess.CompletedProcess(argv, 0, stdout=f"M1. reasoning line\nN1. fine\n{verdict}\n", stderr="")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cases, results, tdir = self._setup(tmp)
+            with mock.patch.object(run_evals.subprocess, "run", side_effect=fake_run):
+                code, store = rejudge("2026-11-28", None, results / "transcripts", cases, results)
+            rows = json.loads(store.read_text(encoding="utf-8"))
+            original = (results / "2026-11-28.json").read_text(encoding="utf-8")
+            raw = (tdir / "airbnb-2008-run1.rejudge.txt").read_text(encoding="utf-8")
+
+        self.assertEqual(code, 1)
+        self.assertEqual(store.name, "rejudge-2026-11-28.json")
+        self.assertEqual(original, "[ORIGINAL]")
+        self.assertEqual(len(calls), 2)
+        for argv, _ in calls:
+            self.assertEqual(argv, run_evals.JUDGE_ARGV)  # judge only, no skill run
+            self.assertNotIn("--plugin-dir", argv)
+        self.assertTrue(any("AIRBNB TRANSCRIPT" in inp for _, inp in calls))
+        self.assertEqual([(r["case"], r["run"], r["passed"]) for r in rows],
+                         [("airbnb-2008", 1, False), ("two-ideas", 1, True)])
+        self.assertEqual(rows[0]["reasons"], "M1. reasoning line\nN1. fine")
+        self.assertIsNone(rows[0]["judge_cost_usd"])
+        self.assertIn("VERDICT: FAIL", raw)
+
+    def test_rejudge_one_case_and_unknown_case(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cases, results, _ = self._setup(tmp)
+            seen = []
+
+            def judger(case, transcript, raw_sink=None):
+                seen.append(case.name)
+                return True, "ok"
+
+            code, _ = rejudge("2026-11-28", "two-ideas", results / "transcripts", cases, results, judger)
+            self.assertEqual((code, seen), (0, ["two-ideas"]))
+            code, _ = rejudge("2026-11-28", "nope", results / "transcripts", cases, results, judger)
+            self.assertEqual(code, 2)
+            code, _ = rejudge("2026-01-01", None, results / "transcripts", cases, results, judger)
+            self.assertEqual(code, 2)
+
+    def test_rejudge_infra_error_stops_with_3(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cases, results, _ = self._setup(tmp)
+
+            def judger(case, transcript, raw_sink=None):
+                raise InfraError("529 overloaded")
+
+            code, _ = rejudge("2026-11-28", None, results / "transcripts", cases, results, judger)
+        self.assertEqual(code, 3)
+
+
+class MainTest(unittest.TestCase):
+    def test_main_keeps_raw_output_usage_and_full_reasons(self):
+        import json
+        import subprocess
+        from unittest import mock
+
+        from evals import run_evals
+
+        skill_calls = {"n": 0}
+        long_reason = "M1. not met: " + "z" * 1500
+
+        def fake_run(argv, **kw):
+            if argv == run_evals.JUDGE_ARGV:
+                return subprocess.CompletedProcess(argv, 0, stdout=f"{long_reason}\nVERDICT: FAIL\n", stderr="")
+            self.assertIn("--plugin-dir", argv)
+            skill_calls["n"] += 1
+            n = skill_calls["n"]
+            events = [
+                {"type": "assistant", "message": {"content": [{"type": "text", "text": f"reply {n}"}]}},
+                {"type": "result", "result": "boom" if n == 2 else "done", "total_cost_usd": 0.5 * n,
+                 "usage": {"input_tokens": n}},
+            ]
+            out = "\n".join(json.dumps(e) for e in events)
+            return subprocess.CompletedProcess(argv, 0 if n == 1 else 1, stdout=out, stderr="")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cases = Path(tmp) / "cases" / "alpha"
+            cases.mkdir(parents=True)
+            (cases / "expect.md").write_text("kind: normal\n\n## Must\n\n- m\n", encoding="utf-8")
+            (cases / "prompt.txt").write_text("/vc-partner", encoding="utf-8")
+            results = Path(tmp) / "results"
+            with mock.patch.object(run_evals, "CASES_DIR", Path(tmp) / "cases"), \
+                    mock.patch.object(run_evals, "RESULTS_DIR", results), \
+                    mock.patch.object(run_evals.subprocess, "run", side_effect=fake_run):
+                code = run_evals.main(["--runs", "2"])
+            date = run_evals.datetime.date.today().isoformat()
+            tdir = results / "transcripts" / date
+            names = sorted(p.name for p in tdir.iterdir())
+            rows = json.loads((results / f"{date}.json").read_text(encoding="utf-8"))
+            md = (results / f"{date}.md").read_text(encoding="utf-8")
+
+        self.assertEqual(code, 1)
+        self.assertEqual(names, ["alpha-run1.judge.txt", "alpha-run1.md", "alpha-run1.skill.jsonl",
+                                 "alpha-run2.skill.jsonl"])  # the failed run 2 keeps its raw stdout
+        detail = rows[0]["runs_detail"]
+        self.assertEqual([(d["run"], d["passed"], d["cost_usd"]) for d in detail], [(1, False, 0.5), (2, False, 1.0)])
+        self.assertEqual(detail[0]["usage"], {"input_tokens": 1})
+        self.assertIsNone(detail[0]["judge_cost_usd"])
+        self.assertEqual(rows[0]["reasons"][0], "run 1: " + long_reason)
+        self.assertIn("| alpha | normal | 0/2 | no | $1.50 |", md)
+
+
 class ResultsTest(unittest.TestCase):
     def test_write_results_merges_cases_across_calls(self):
         from evals.run_evals import CaseResult
@@ -270,6 +479,25 @@ class ResultsTest(unittest.TestCase):
         self.assertEqual(out.name, "2026-11-28.md")
         self.assertIn("| a | normal | 1/1 | no |", text)
         self.assertIn("Must 1 not met", text)
+        self.assertIn("Bar: every case passes on every run of the final pass.", text)
+        self.assertIn("Total cost: n/a", text)
+
+    def test_write_results_cost_and_old_rows(self):
+        import json
+
+        from evals.run_evals import CaseResult
+
+        detail = [{"run": 1, "passed": True, "usage": {}, "cost_usd": 1.5, "judge_usage": None, "judge_cost_usd": None},
+                  {"run": 2, "passed": True, "usage": None, "cost_usd": 0.25, "judge_usage": None, "judge_cost_usd": None}]
+        with tempfile.TemporaryDirectory() as tmp:
+            # a pass-1 row without runs_detail must still load
+            (Path(tmp) / "2026-11-28.json").write_text(json.dumps(
+                [{"name": "old", "kind": "normal", "passes": 1, "runs": 1, "ok": False, "reasons": []}]), encoding="utf-8")
+            out = write_results([CaseResult("a", "normal", 2, 2, True, [], detail)], Path(tmp), "2026-11-28")
+            text = out.read_text(encoding="utf-8")
+        self.assertIn("| a | normal | 2/2 | yes | $1.75 |", text)
+        self.assertIn("| old | normal | 1/1 | no | n/a |", text)
+        self.assertIn("Total cost: $1.75", text)
 
 
 if __name__ == "__main__":

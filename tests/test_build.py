@@ -42,6 +42,10 @@ class StripTest(unittest.TestCase):
         text = "---\nname: n\n%sdescription: d\n---\nbody\n" % extra
         self.assertEqual(strip_cc_frontmatter(text), "---\nname: n\ndescription: d\n---\nbody\n")
 
+    def test_strip_drops_multiline_cc_value(self):
+        text = "---\nname: n\nargument-hint: >\n  some text\n  more text\ndescription: d\n---\nbody\n"
+        self.assertEqual(strip_cc_frontmatter(text), "---\nname: n\ndescription: d\n---\nbody\n")
+
     def test_strip_without_frontmatter_is_noop(self):
         text = "# No frontmatter\nmodel: opus\n"
         self.assertEqual(strip_cc_frontmatter(text), text)

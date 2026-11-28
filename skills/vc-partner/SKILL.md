@@ -55,12 +55,12 @@ Route on the argument, if any. On claude.ai, ChatGPT or other, match the same in
 
 1. The idea conversation in context.
 2. A pasted or uploaded transcript or export.
-3. A brief made with the portable intake prompt (`references/intake-prompt.md`); offer that file to founders whose idea lives in another AI.
+3. A brief made with the portable intake prompt (`references/intake-prompt.md`); when the founder picks this path, print everything below the line in that file verbatim, in one code block, ready to copy.
 4. None of these → the interview below.
 
-**Empty context.** If there is no idea conversation, transcript, brief or dossier, write no brief and grade nothing. Say there is nothing to review yet, and offer three paths in one short list: paste a transcript or export; paste the intake prompt into the AI where the idea was developed and bring back the brief; or answer a short interview now. Then ask the first interview question, with no file read: "What exactly is the problem, who has it, and how often?"
+**Empty context.** If there is no idea conversation, transcript, brief or dossier, write no brief and grade nothing. Say there is nothing to review yet, and offer three paths in one short list: paste a transcript or export; paste the intake prompt (printed on request, verbatim from `references/intake-prompt.md`) into the AI where the idea was developed and bring back the brief; or answer a short interview now. Then ask the first interview question, with no file read: "What exactly is the problem, who has it, and how often?"
 
-**Interview.** One question per message, in this order: P1, P2, P11, P13 (the idea-stage gate), then the basics (stage, founders, location, money), then the other pillars. From the second question on, take each question from that pillar's `Questions:` in `references/checklist.md`. Push twice on a vague or polished answer, using the pillar's follow-ups. Escape hatch: "skip" or "I don't know" records `MISSING` and moves on; "go" ends the interview and writes the brief from what you have.
+**Interview.** One question per message, in this order: P1, P2, P11, P13 (the idea-stage gate), then the basics (stage, founders, location, money), then the other pillars. From the second question on, take each question from that pillar's `Questions:` in `references/checklist.md`. Push twice on a vague or polished answer, using the pillar's follow-ups. Escape hatch: "skip" or "I don't know" records `MISSING` and moves on; "go" ends the interview and writes the brief from what you have. Once P1, P2, P11, P13 and the basics are covered, say in one line that they can say "go" now or keep going.
 
 **Several ideas.** If more than one idea was discussed: when the founder explicitly chose one, brief only that one and name it on the "Which idea" line with the quote where they chose it. Otherwise list each idea in one line and ask which to brief, before writing anything. Never merge ideas into one brief.
 
@@ -75,13 +75,13 @@ Route on the argument, if any. On claude.ai, ChatGPT or other, match the same in
 **In Claude Code**, start the agent type `vc-partner:grader` and give it only:
 - the confirmed Founder Brief, in full;
 - the dossier, in full or as its path (none in round 1);
-- the absolute path of this skill's `references` directory.
+- the absolute path of this skill's directory (it holds `references` and `templates`).
 
 Give it no summary of the conversation and no opinion of the idea.
 
-**Elsewhere, or if that agent type is absent**, grade in this chat under one rule: judge only from the brief and the dossier; ignore the earlier conversation. Follow the steps in `agents/grader.md` of this plugin when you have it; otherwise grade with `references/checklist.md`, `references/grading.md`, `references/startup-vs-business.md`, `references/consistency-rules.md` and `references/red-flags.md`.
+**Elsewhere, or if that agent type is absent**, grade in this chat under one rule: judge only from the brief and the dossier; ignore the earlier conversation. Grade with `references/checklist.md`, `references/grading.md`, `references/startup-vs-business.md`, `references/consistency-rules.md` and `references/red-flags.md`.
 
-**Output** the grade block: per pillar the thinking grade, evidence level and issue IDs; the gate result (tests A–H); contradictions with the quoted answers; blindspots; red flags.
+**Output** the grade block in `templates/grade-block.md`, every slot filled: stage, evidence floor, per pillar the thinking grade, evidence level and issues, gate rows A–H, contradictions with quotes, number sanity checks, blindspots, red flags, deal-breakers, detected dossier edits, and the two follow-ups per smooth answer.
 
 ## 4. Phase 3: Partner
 
@@ -113,7 +113,7 @@ Give it no summary of the conversation and no opinion of the idea.
 
 **status:** one screen from the dossier: classification, verdict, issues open and closed, the top 3 riskiest assumptions, and staleness (the last round's date and days since). Write nothing. With no dossier, say so and say how to start.
 
-**second-opinion:** a fresh cold read of the dossier. Give the strongest version of the idea first, then the one premise you would attack and what evidence would settle it. Grades and the dossier stay unchanged. In Claude Code, start `vc-partner:grader` in second-opinion mode with only the dossier and the `references` path. Elsewhere, read only the dossier and suggest a fresh chat for a fully cold read.
+**second-opinion:** a fresh cold read of the dossier. Give the strongest version of the idea first, then the one premise you would attack and what evidence would settle it. Grades and the dossier stay unchanged. In Claude Code, start `vc-partner:grader` in second-opinion mode with only the dossier and this skill's directory path. Elsewhere, read only the dossier and suggest a fresh chat for a fully cold read.
 
 ## 7. Never
 

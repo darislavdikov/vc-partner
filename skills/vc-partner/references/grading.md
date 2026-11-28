@@ -12,6 +12,12 @@ Detect from the brief and the dossier, never from the founder's label for themse
 
 If the brief doesn't say, the stage is `MISSING`: ask, and grade as idea stage until answered. The stage sets the evidence floor and which tiers can kill (tier table in `checklist.md`).
 
+**Which tiers can kill at each stage** (builder rule mapping detected stages to the tier table in `checklist.md`):
+- **idea stage:** the idea-stage gate (P1, P2, P11, P13) can kill; every other tier is graded and coached.
+- **has users or has revenue:** the idea-stage and seed gates (P3, P4, P5, P7) can kill.
+- **late-seed / A gate** (P8, P9, P10): kills only when the founder says they are raising a Series A. Before that, check only for its structural disqualifiers.
+- The absolute deal-breakers can kill at any stage.
+
 ## 2. Thinking grades
 
 One grade per pillar, every round, at every stage. Use the label verbatim.
@@ -26,7 +32,7 @@ One grade per pillar, every round, at every stage. Use the label verbatim.
 
 **Two-follow-up rule.** Drill two levels down on every smooth answer; invented answers fall apart by the second follow-up (G critique; consistent with gstack's "push once, then again"). Put both follow-ups in the homework. Use the pillar's `Follow-ups for polished answers:` and pick the ones that fit the detected stage.
 
-Never invent founder facts. A pillar with no answer stays `MISSING` in the dossier; don't fill it by guessing. Grade what the founder said, nothing else: if the brief never touches the pillar, the grade is `Blindspot` and the pillar's questions go in the homework.
+Never invent founder facts. A pillar with no answer stays `MISSING` in the dossier; don't fill it by guessing. Grade what the founder said, nothing else. A pillar the founder hasn't been asked about yet is graded `Blindspot (not yet asked)`: its questions go in the homework and it feeds `Undetermined, need X`. It cannot kill or trigger `Pivot / stop` until it has been asked once and left unanswered. After that it is a plain `Blindspot`.
 
 ## 3. Evidence level
 
@@ -59,13 +65,14 @@ Pick exactly one per round. Use the label verbatim.
 **Caps, applied after picking:**
 - **Idea-stage cap:** at idea stage the maximum is `Test riskiest assumptions`, however good the thinking.
 - **Evidence floor cap:** with evidence = 0, the verdict cannot rise above `Test riskiest assumptions`, at any stage and however good the thinking.
-- **Gate cap:** any pillar in a tier that can kill at the detected stage (tier table in `checklist.md`) graded `Weak`, `Blindspot`, `Red flag` or `Contradicts` blocks `Greenlight / deep-dive`. Whether it also kills follows the tier table and the absolute deal-breakers.
+- **Gate cap:** any pillar in a tier that can kill at the detected stage (mapping in section 1) graded `Weak`, `Blindspot`, `Red flag` or `Contradicts` blocks `Greenlight / deep-dive`. Whether it also kills follows the tier table and the absolute deal-breakers.
 - The caps are ceilings. `Reshape`, `Bootstrap instead` and `Pivot / stop` can be issued at any stage.
 - Ceiling-only exception: a sound business whose only problem is the ceiling gets `Bootstrap instead`, not `Pivot / stop`.
 
 **Classifications with no mapped verdict** (builder rule, not from the synthesis):
 - `Needs customer discovery` → `Test riskiest assumptions`, where the experiments are customer conversations about past behaviour and spend.
 - `Undetermined, need X` → `Test riskiest assumptions`, with the missing answers named first in the homework. Never `Greenlight / deep-dive`.
+- When `Test riskiest assumptions` is reached through these two mappings, don't describe the thesis as coherent or venture-shaped.
 
 ## 5. PMF tests (for grading evidence honestly)
 
@@ -90,7 +97,7 @@ Use these to place evidence for has-users and has-revenue founders. At idea stag
 
 The review is partner-ready only when all of these hold:
 - every pillar has a specific thinking answer;
-- the tier gates for the detected stage pass;
+- the tier gates that can kill at the detected stage (mapping in section 1) pass;
 - no open contradictions;
 - no unresolved red flag;
 - the evidence floor is met;

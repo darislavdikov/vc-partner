@@ -47,14 +47,20 @@ Pick exactly one. Use the label verbatim.
 5. `Structural dead end`: a classic tarpit, unavoidable disintermediation, or a thin AI wrapper with no moat. Pivot or stop, rather than polishing it.
 6. `Undetermined, need X`: inputs for the gate are missing (common in round 1). Replace X with the exact answers needed, by test letter and pillar.
 
-**Choosing between them:**
-- Inputs missing for any of A–H that would decide the outcome → `Undetermined, need X`. Don't fill gaps by guessing.
-- No named customer, no problem the founder can describe without the solution, no conversations → `Needs customer discovery`.
-- All of A–H pass on the mature model → `Venture-shaped thesis`.
-- 1–3 fail and a lever plausibly fixes each → `Venture-shaped if reshaped`.
-- The business is sound but the ceiling (B, C, G) is capped and no lever plausibly lifts it → `Good business: bootstrap`.
-- A tarpit with no new wedge, unavoidable disintermediation, or a thin wrapper with no moat (fails E/F/H with no lever) → `Structural dead end`.
-- An absolute deal-breaker (see `checklist.md`) blocks the venture path. If the only problem is the ceiling, the classification is `Good business: bootstrap`, not a dead end.
+**Choosing between them.** Use the first rule that matches (builder rule, derived from §2a and the deal-breakers):
+
+1. **Absolute deal-breaker** (see `checklist.md`):
+   - the only problem is the ceiling → `Good business: bootstrap`, not a dead end;
+   - a tarpit with no new wedge, unavoidable disintermediation, or a thin AI wrapper with no moat → `Structural dead end`;
+   - any other deal-breaker (integrity, co-founder fracture, cap table/IP rot, can't build or sell v1, broken structural economics) → classify with the rules below; the verdict is still `Pivot / stop` (`grading.md`).
+2. No defined customer, or no problem the founder can describe without the solution → `Needs customer discovery`.
+3. The idea is defined, but specific gate inputs that would decide the outcome are missing → `Undetermined, need X`. Don't fill gaps by guessing.
+4. All of A–H pass on the mature model → `Venture-shaped thesis`.
+5. 1–3 tests fail and a lever plausibly fixes each → `Venture-shaped if reshaped`.
+6. A sound business that fails venture tests (B, C, D, E or G) with no plausible lever, or fails 4+ tests → `Good business: bootstrap`. This is the usual home of services firms, agencies and local businesses: billed by hour or project, capped by locality, founder hours or headcount. That is a business signal, not a dead end.
+7. Nothing above fits → `Undetermined, need X`, naming what would make the business sound or fixable.
+
+`Structural dead end` is only for its three named causes. Failing D, E, F or H alone never makes an idea a dead end.
 
 ## Founder–capital fit
 

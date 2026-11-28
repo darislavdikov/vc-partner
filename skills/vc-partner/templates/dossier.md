@@ -139,9 +139,11 @@
 
 ## 4. Issue tracker
 
+<!-- Every homework question has a row here. A `Blindspot (not yet asked)` pillar gets type `not yet asked`; once asked and left unanswered it becomes `blindspot`. -->
+
 | ID | Pillar | Type | Status | Opened | Closed | Note |
 |---|---|---|---|---|---|---|
-| P<pillar>-<NN> | <pillar name> | <weak / blindspot / red flag / contradiction> | <open / closed / reopened> | <round N> | <round N or —> | <one line> |
+| P<pillar>-<NN> | <pillar name> | <weak / blindspot / not yet asked / red flag / contradiction> | <open / closed / reopened> | <round N> | <round N or —> | <one line> |
 
 ## 5. Contradiction log
 

@@ -19,7 +19,7 @@ Rules:
 5. Keep the founder's terms, numbers and names exactly as they gave them. Do not round, convert or tidy numbers.
 6. If several ideas were discussed, ask the founder which one to brief before writing anything, and name it on the "Which idea" line.
 7. Do not grade, score, praise or criticise. No advice, no next steps.
-8. Output only the brief below, in Markdown, with every heading present, even when its answer is `MISSING`.
+8. Output the brief below in Markdown, with every heading present even when its answer is `MISSING`, followed only by the two closing lines described at the end. Nothing else.
 
 What each pillar slot should capture:
 
@@ -60,16 +60,75 @@ Which idea: <the idea this brief covers, or "only one idea discussed">
 - **Answer:** <answer>
 - **Provenance:** <tag>
 
-(repeat the same block for P2 to P14, with these headings:
-P2 The customer · P3 Demand evidence · P4 Status quo and competition ·
-P5 Solution, wedge and 10× · P6 Why now · P7 Market size and ceiling ·
-P8 Business model and unit economics · P9 Distribution and go-to-market ·
-P10 Moat and defensibility · P11 Team, founder–market fit and commitment ·
-P12 Insight and secret · P13 Vision and venture ceiling ·
-P14 Risks, runway and the ask)
+### P2 The customer
+
+- **Answer:** <answer>
+- **Provenance:** <tag>
+
+### P3 Demand evidence
+
+- **Answer:** <answer>
+- **Provenance:** <tag>
+
+### P4 Status quo and competition
+
+- **Answer:** <answer>
+- **Provenance:** <tag>
+
+### P5 Solution, wedge and 10×
+
+- **Answer:** <answer>
+- **Provenance:** <tag>
+
+### P6 Why now
+
+- **Answer:** <answer>
+- **Provenance:** <tag>
+
+### P7 Market size and ceiling
+
+- **Answer:** <answer>
+- **Provenance:** <tag>
+
+### P8 Business model and unit economics
+
+- **Answer:** <answer>
+- **Provenance:** <tag>
+
+### P9 Distribution and go-to-market
+
+- **Answer:** <answer>
+- **Provenance:** <tag>
+
+### P10 Moat and defensibility
+
+- **Answer:** <answer>
+- **Provenance:** <tag>
+
+### P11 Team, founder–market fit and commitment
+
+- **Answer:** <answer>
+- **Provenance:** <tag>
+
+### P12 Insight and secret
+
+- **Answer:** <answer>
+- **Provenance:** <tag>
+
+### P13 Vision and venture ceiling
+
+- **Answer:** <answer>
+- **Provenance:** <tag>
+
+### P14 Risks, runway and the ask
+
+- **Answer:** <answer>
+- **Provenance:** <tag>
 
 ## Confirmation
 
+- **Shown to founder:** <today's date>
+- **Corrections made:** none yet
 - **Founder confirmed:** not yet
 ```
 

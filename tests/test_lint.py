@@ -80,6 +80,17 @@ class LintTest(unittest.TestCase):
         self.write("SKILL.md", text)
         self.assertEqual(lint(self.skill), [])
 
+    def test_block_scalar_description_rejected(self):
+        for indicator in (">", "|", ">-", "|-"):
+            with self.subTest(indicator=indicator):
+                text = re.sub(
+                    r"description:.*\n",
+                    "description: %s\n  Folded text on the next line.\n" % indicator,
+                    GOOD.joinpath("SKILL.md").read_text(encoding="utf-8"),
+                )
+                self.write("SKILL.md", text)
+                self.assertError(lint(self.skill), "description must be on one line")
+
     def test_portable_rejects_model_field(self):
         self.set_frontmatter("model: opus\n")
         self.assertError(lint(self.skill, portable=True), "claude-code-only field")
@@ -171,10 +182,30 @@ class LintTest(unittest.TestCase):
             CC_ONLY_FIELDS,
             ("model", "effort", "context", "agent", "argument-hint", "disable-model-invocation"),
         )
-        self.assertEqual(len(BANNED_PHRASES), 8)
-        self.assertIn("let me play devil's advocate", BANNED_PHRASES)
-        self.assertEqual(len(CLASSIFICATIONS), 6)
-        self.assertIn("Good business: bootstrap", CLASSIFICATIONS)
+        self.assertEqual(
+            BANNED_PHRASES,
+            (
+                "interesting",
+                "you might consider",
+                "that could work",
+                "great question",
+                "it depends",
+                "let me play devil's advocate",
+                "there are many ways to think about this",
+                "I can see why you'd think that",
+            ),
+        )
+        self.assertEqual(
+            CLASSIFICATIONS,
+            (
+                "Venture-shaped thesis",
+                "Venture-shaped if reshaped",
+                "Good business: bootstrap",
+                "Needs customer discovery",
+                "Structural dead end",
+                "Undetermined, need X",
+            ),
+        )
         self.assertEqual(
             VERDICTS,
             (

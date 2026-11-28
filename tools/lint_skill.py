@@ -48,6 +48,7 @@ GRADES = ("Solid", "Weak", "Blindspot", "Red flag", "Contradicts")
 
 DESCRIPTION_MAX = 200
 SKILL_MD_MAX_LINES = 500
+BLOCK_SCALAR_INDICATORS = (">", "|", ">-", "|-")
 
 _PATH_RE = re.compile(r"(?<![\w/.-])((?:references|templates)/[A-Za-z0-9_\-/]+(?:\.[A-Za-z0-9]+)?)")
 
@@ -87,6 +88,8 @@ def check_skill_md(skill_dir: Path, portable: bool = False) -> list[str]:
         if not fm.get(key):
             errors.append("SKILL.md: frontmatter missing %s" % key)
     desc = fm.get("description", "")
+    if desc in BLOCK_SCALAR_INDICATORS:
+        errors.append("SKILL.md: description must be on one line (no YAML block scalar)")
     if len(desc) > DESCRIPTION_MAX:
         errors.append(
             "SKILL.md: description too long (%d > %d chars)" % (len(desc), DESCRIPTION_MAX)

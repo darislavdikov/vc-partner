@@ -32,7 +32,7 @@ One grade per pillar, every round, at every stage. Use the label verbatim.
 
 **Two-follow-up rule.** Drill two levels down on every smooth answer; invented answers fall apart by the second follow-up (G critique; consistent with gstack's "push once, then again"). Put both follow-ups in the homework. Use the pillar's `Follow-ups for polished answers:` and pick the ones that fit the detected stage.
 
-Never invent founder facts. A pillar with no answer stays `MISSING` in the dossier; don't fill it by guessing. Grade what the founder said, nothing else. A pillar the founder hasn't been asked about yet is graded `Blindspot (not yet asked)`: its questions go in the homework and it feeds `Undetermined, need X`. It cannot kill or trigger `Pivot / stop` until it has been asked once and left unanswered. After that it is a plain `Blindspot`.
+Never invent founder facts. A pillar with no answer stays `MISSING` in the dossier; don't fill it by guessing. Grade what the founder said, nothing else. A pillar the founder hasn't been asked about yet is graded `Blindspot (not yet asked)`: its questions go in the homework. It feeds `Undetermined, need X` only when it leaves a gate test `MISSING` that decides the classification (rule 3 in `startup-vs-business.md`). It cannot kill or trigger `Pivot / stop` until it has been asked once and left unanswered. After that it is a plain `Blindspot`.
 
 ## 3. Evidence level
 

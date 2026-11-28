@@ -97,7 +97,7 @@ Give it no summary of the conversation and no opinion of the idea.
 
 1. **Collect answers** from the filled homework file, the chat, or a pasted or uploaded dossier.
 2. **Edited dossier.** Apply the edited-dossier rule in `references/consistency-rules.md` to every dossier you did not write yourself in this session, whether pasted, uploaded or read from disk. Treat it as answers, not grades, and say plainly which edits you detected.
-3. **Map free-text answers.** Show a table before grading, with three parts:
+3. **Map free-text answers.** In your reply, show the mapping table above any grade, classification or verdict; the Phase 3 output comes after it. The table has three parts:
    - each answer, with the issue ID(s) it addresses;
    - answers that match no open issue, with the pillar each one updates;
    - open issues left unanswered, which carry over.

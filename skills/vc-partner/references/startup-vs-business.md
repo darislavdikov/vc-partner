@@ -17,12 +17,21 @@ A good business is not a failure. When the answer is "not venture", call it an *
 
 Run every test. Judge the *mature* model, not the first wedge: manual work, a tiny first market and no revenue are normal early (anti-goal: killing future Airbnbs). Mark each test pass, fail or `MISSING`.
 
-**When a test is `MISSING`** (all of A–H, at every stage):
-- A test is `MISSING` only when the brief and dossier give nothing to reason from on it. The founder has stated no view of that part of the mature model: who else buys, how big it gets, how money is made, why usage persists.
-- A stated view is one tagged `[founder said]` or `[AI suggested in chat, founder agreed]`. An `[inferred]` view alone does not count.
-- When the founder has stated a view, judge the test pass or fail on that reasoning and on the evidence that exists. A stated view can fail on its reasoning. Missing *proof* is not `MISSING`: it becomes an issue and homework, and the verdict caps in `grading.md` still apply.
-- Never supply the reasoning on the founder's behalf. If the only argument for a test is yours, the test is `MISSING`.
-- At idea stage, every test is judged on the *thinking*. Bottom-up counts, margins and cohort data are not expected yet.
+**Judging a test, and when it is `MISSING`** (all of A–H, at every stage):
+- Judge each test only on the founder's stated view *of that test's criterion*:
+  - A: whether they are searching for a scalable model or copying a known one to earn an income;
+  - B: how big it gets;
+  - C: how revenue reaches $100M (customer × price × expansion);
+  - D: what caps growth once it works;
+  - E: how the 1,000th customer is served compared with the 10th;
+  - F: how money is made and how the margin moves with volume;
+  - G: who buys and how many, or who new would buy;
+  - H: why usage persists, and what survives a copy or a better model.
+- A stated view is one tagged `[founder said]` or one the founder agreed to in chat (`[AI suggested in chat, founder agreed]`). An `[inferred]` view does not count.
+- No stated view of that criterion → the test is `MISSING`. Never build a pass from founder facts stated for other purposes: combining them into a conclusion the founder did not state is your argument, not theirs.
+- A stated view passes only if it is checkable: it names who buys (or who else), a count or a method to count where the test is about size (B, C, G), and the mechanism. A generic claim ("a $1.7T market", "a data moat", "everyone needs this") is stated but not checkable: mark it `fail`. A lever may still apply.
+- A checkable view is judged pass or fail on its reasoning and on the evidence that exists. Missing *proof* is not `MISSING`: it becomes an issue and homework, and the verdict caps in `grading.md` still apply.
+- At idea stage, the founder must still say *how* they would count bottom-up for C and G (who buys, how many, at what price); the count itself is not required yet.
 
 | # | Test | Venture-shaped signal | Business signal | Source |
 |---|---|---|---|---|
@@ -35,7 +44,7 @@ Run every test. Judge the *mature* model, not the first wedge: manual work, a ti
 | G | **Market size + expansion** | About $1B+ bottom-up market, or a credible market-expansion story (cheaper or more convenient brings in new buyers) | Bounded and non-expandable | CRV, SEQ, BG, Index, BAL |
 | H | **Durability / retention** | Usage that persists (cohorts flatten), plus a moat that survives a better AI model or an incumbent copying it | Launch-spike growth, "AI tourist" churn, the feature lives inside the platform's roadmap | G critique; a16z cohorts; SEQ Act Two |
 
-At idea stage, H, like every test, is judged on the *thinking* (why usage would persist, what survives a 2× better model). Cohort data is not expected yet.
+At idea stage, H is judged on the *thinking* (why usage would persist, what survives a 2× better model). Cohort data is not expected yet.
 
 **Misfires to check the gate against** (G critique):
 - Should pass, though a naive gate would kill them: Airbnb 2008 (the wedge looked tiny); Figma (about 4 years with no revenue); Scale AI and Palantir (heavy human labour early); Toast (crowded hardware POS before embedded payments); Uber 2009 (looked capped by the SF black-car market); 2025 AI Supernovas (around 25% gross margin).
@@ -52,7 +61,7 @@ Pick exactly one. Use the label verbatim.
 3. `Good business: bootstrap`: bootstrap or non-dilutive financing. An income-producing or niche business; don't raise VC. This includes "angel-scale": angels also need power-law winners (G critique). The memo includes founder–capital fit and the reshaping questions, in case the founder wants the venture path.
 4. `Needs customer discovery`: the idea is too raw to classify. Talk to users first.
 5. `Structural dead end`: a classic tarpit, unavoidable disintermediation, or a thin AI wrapper with no moat. Pivot or stop, rather than polishing it.
-6. `Undetermined, need X`: `MISSING` tests decide the classification (rule 3 below). Replace X with the exact answers needed, by test letter and pillar.
+6. `Undetermined, need X`: `MISSING` tests decide the classification (rule 3 below), or the model is not shown to be sound or fixable (rule 7). Replace X with the exact answers needed, by test letter and pillar.
 
 **Choosing between them.** Use the first rule that matches (builder rule, derived from §2a and the deal-breakers):
 
@@ -61,13 +70,16 @@ Pick exactly one. Use the label verbatim.
    - a tarpit with no new wedge, unavoidable disintermediation, or a thin AI wrapper with no moat → `Structural dead end`;
    - any other deal-breaker (integrity, co-founder fracture, cap table/IP rot, can't build or sell v1, broken structural economics) → classify with the rules below; the verdict is still `Pivot / stop` (`grading.md`).
 2. No defined customer, or no problem the founder can describe without the solution → `Needs customer discovery`.
-3. The idea is defined, and one or more tests are `MISSING` (definition under Tests A–H). Check whether they decide the outcome: try each `MISSING` test as a pass and as a fail, keeping the judged tests as they are, and see which of rules 4–6 each result lands on.
-   - The results land on different rules → `Undetermined, need X`, naming those tests. Don't fill gaps by guessing.
-   - Every result lands on the same rule → use that rule, and name the `MISSING` tests in the homework.
+3. The idea is defined, and one or more tests are `MISSING` (definition under Tests A–H). Decide it this way:
+   - Consider all `MISSING` tests together. Try every combination of pass and fail for them, with the judged tests as they are.
+   - A hypothetical fail counts as fixable only if a lever listed in this file fits the founder's stated facts. Otherwise it is a fail with no lever.
+   - Every combination lands on rule 4 or 5 → `Venture-shaped if reshaped` (the more conservative of the two). Put the `MISSING` tests first in the homework.
+   - Every combination lands on rule 6 → `Good business: bootstrap`. Put the `MISSING` tests in the homework.
+   - Any other spread, including any combination landing on rule 7 → `Undetermined, need X`, naming the `MISSING` tests. Don't fill gaps by guessing.
 4. All of A–H pass on the mature model → `Venture-shaped thesis`.
 5. 1–3 tests fail and a lever plausibly fixes each → `Venture-shaped if reshaped`.
-6. Fails any test (A–H) with no plausible lever, or fails 4+ tests → `Good business: bootstrap`. This includes an idea that fails only F and/or H with no plausible lever. This is the usual home of services firms, agencies and local businesses: billed by hour or project, capped by locality, founder hours or headcount. That is a business signal, not a dead end.
-7. Nothing above fits → `Undetermined, need X`, naming what would make the business sound or fixable.
+6. A sound business that fails a test with no plausible lever, or fails 4+ tests → `Good business: bootstrap`. Sound means the brief shows a stated, checkable way of making money per customer; a brief of generic claims is not one. An idea whose only failed tests are F and/or H does not match here: it goes to rule 7. This is the usual home of services firms, agencies and local businesses: billed by hour or project, capped by locality, founder hours or headcount. That is a business signal, not a dead end.
+7. Nothing above fits → `Undetermined, need X`, naming what would make the model sound or fixable. This includes an idea that fails only F and/or H with no plausible lever (for example, it loses money on every sale). If "broken structural economics" is flagged as an absolute deal-breaker, rule 1 still governs: the verdict is `Pivot / stop`.
 
 `Structural dead end` is only for its three named causes. Failing D, E, F or H alone never makes an idea a dead end.
 

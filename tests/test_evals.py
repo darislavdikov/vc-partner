@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT))
 from evals.run_evals import (  # noqa: E402
     Case,
     InfraError,
+    JUDGE_ARGV,
     is_usage_limit,
     judge_prompt,
     build_command,
@@ -145,6 +146,15 @@ class JudgePromptTest(unittest.TestCase):
                        "[AI suggested in chat, founder agreed]", "For the strongest review, type `/advisor fable` and re-run.",
                        "VERDICT: PASS"]:
             self.assertIn(needle, p)
+
+
+class JudgeArgvTest(unittest.TestCase):
+    def test_judge_loads_no_user_context(self):
+        # the user's global MCP servers, plugins and skills pushed the judge past 1M tokens
+        for flag in ["--strict-mcp-config", "--disable-slash-commands", "--setting-sources", "--system-prompt"]:
+            self.assertIn(flag, JUDGE_ARGV)
+        self.assertEqual(JUDGE_ARGV[JUDGE_ARGV.index("--tools") + 1], "")
+        self.assertEqual(JUDGE_ARGV[JUDGE_ARGV.index("--model") + 1], "opus")
 
 
 class JudgeParseTest(unittest.TestCase):

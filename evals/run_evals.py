@@ -46,6 +46,18 @@ ADVISOR_SETTINGS = '{"advisorModel":"fable"}'
 SETUP_CHECK = "setup-check"
 SKILL_TIMEOUT = 45 * 60
 JUDGE_TIMEOUT = 15 * 60
+# The judge must load none of the user's context: global MCP servers, plugins and
+# skills pushed a plain `claude -p` past the 1M-token limit. --bare can't be used
+# (it drops OAuth), so each source is switched off one by one.
+JUDGE_ARGV = [
+    "claude", "-p", "--model", "opus",
+    "--tools", "",
+    "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}',
+    "--disable-slash-commands",
+    "--setting-sources", "",
+    "--system-prompt", "You are a strict, literal evaluator of AI skill transcripts.",
+    "--no-session-persistence",
+]
 VERDICT_RE = re.compile(r"^VERDICT:\s*(PASS|FAIL)\s*$")
 
 
@@ -289,7 +301,7 @@ def judge(case: Case, transcript: str) -> Tuple[bool, str]:
     env = dict(os.environ, CLAUDE_CODE_DISABLE_ADVISOR_TOOL="1")  # the judge needs no tools
     with tempfile.TemporaryDirectory(prefix="vcp-judge-") as tmp:
         proc = subprocess.run(
-            ["claude", "-p", "--model", "opus", "--tools", "", "--no-session-persistence"],
+            JUDGE_ARGV,
             input=judge_prompt(case, transcript), cwd=tmp, env=env,
             capture_output=True, text=True, timeout=JUDGE_TIMEOUT,
         )

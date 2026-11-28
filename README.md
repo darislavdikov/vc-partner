@@ -2,7 +2,7 @@
 
 A veteran VC partner, as an AI skill. It reviews your startup idea over rounds: it tests the make-or-break questions top investors ask, tells you whether the idea is shaped like a venture-backed startup or a good business to bootstrap, and sharpens it round by round into an investor-ready dossier.
 
-It works in Claude Code (as a plugin), on claude.ai and in the ChatGPT desktop app (as a skill upload).
+It runs in Claude Code (as a plugin) and on claude.ai (as a skill upload). The ChatGPT desktop app (standalone skill) is a v1 target that has not been tested yet; see [ChatGPT](#chatgpt-desktop-app).
 
 ## What it does
 
@@ -110,7 +110,7 @@ claude.ai has no verified `/vc-partner` command. Call it by name or in plain lan
 
 Build the same ZIP (`python3 tools/build.py`) and install `dist/vc-partner-portable.zip` in the ChatGPT desktop app as a standalone skill. Invoke it with `@vc-partner`, or let ChatGPT pick it up automatically.
 
-v1 supports the desktop app only. There is no ChatGPT plugin package yet, so web and mobile are not covered.
+v1 targets the desktop app only, and it has not been tested on any plan yet. There is no ChatGPT plugin package yet, so web and mobile are not covered.
 
 | ChatGPT plan | Status |
 |---|---|

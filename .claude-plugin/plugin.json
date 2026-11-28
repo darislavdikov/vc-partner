@@ -2,5 +2,8 @@
   "name": "vc-partner",
   "version": "1.0.0",
   "description": "A veteran VC partner reviews your startup idea over rounds: make-or-break questions, startup vs business, and an investor-ready dossier.",
+  "author": {
+    "name": "<COPYRIGHT HOLDER — confirm before publishing>"
+  },
   "license": "MIT"
 }

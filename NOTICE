@@ -1,0 +1,33 @@
+vc-partner
+Copyright (c) 2026 <COPYRIGHT HOLDER — confirm before publishing>
+Licensed under the MIT License (see LICENSE).
+
+This project builds on ideas from the following open-source projects.
+Each is credited here and in README.md.
+
+gstack
+  Author:  Garry Tan
+  Source:  https://github.com/garrytan/gstack
+  License: MIT
+  Used:    office-hours ideas (push twice on an answer, take a position,
+           the reality check). Ideas adapted; the rule text in this
+           project is our own.
+
+claude-skills-founder
+  Author:  emotixco
+  Source:  https://github.com/emotixco/claude-skills-founder
+  License: MIT
+  Used:    the idea of checking for round-to-round drift (consistency
+           rule C14).
+
+yc-office-hours
+  Author:  crealwork
+  Source:  https://github.com/crealwork/yc-office-hours
+  License: MIT, as declared in its README (the repository has no LICENSE
+           file).
+  Used:    tarpit ideas and pitch anti-patterns. This material was
+           rewritten in our own words; no text was copied word for word.
+
+Research sources (investor essays, firm guides, data reports) are cited
+with dates in skills/vc-partner/references/sources.md. They are cited and
+summarised, never copied at length.

@@ -1,0 +1,18 @@
+{
+  "name": "vc-partner",
+  "owner": {
+    "name": "<COPYRIGHT HOLDER — confirm before publishing>"
+  },
+  "metadata": {
+    "description": "vc-partner: a veteran VC partner skill that reviews startup ideas over rounds."
+  },
+  "plugins": [
+    {
+      "name": "vc-partner",
+      "source": "./",
+      "description": "A veteran VC partner reviews your startup idea over rounds: make-or-break questions, startup vs business, and an investor-ready dossier.",
+      "version": "1.0.0",
+      "license": "MIT"
+    }
+  ]
+}

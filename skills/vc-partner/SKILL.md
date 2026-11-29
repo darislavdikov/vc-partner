@@ -31,11 +31,13 @@ Decide this from what you can already see. Read no files and run no tools for it
 | claude.ai | Not Opus 5.5 or stronger, or extended thinking is off | For the strongest review, use Opus 5.5 with extended thinking on. |
 | ChatGPT | You are not a thinking (reasoning) model | For the strongest review, pick the strongest thinking model in your plan. |
 
-**The note.** When at least one gap is true and no setup note appears earlier in this conversation, write the note **now, as your first text, before any tool call**: one line per true gap, at most 4 lines, exact wording from the table. This holds in headless (`-p`) runs too. Everything else, including a dossier check and "nothing to review yet", comes after it. Then continue; never block.
+**The note.** When at least one gap is true and no setup note appears earlier in this conversation, write the note **now, as your first text, before any tool call**: one line per true gap, at most 4 lines, exact wording from the table. Print each note line exactly as written in the table, as plain text, with no quote marker, bullet or other prefix. This holds in headless (`-p`) runs too. Everything else, including a dossier check and "nothing to review yet", comes after it. Then continue; never block.
 
 Example, Claude Code on Opus 5.5 with no advisor tool; the reply opens with:
 
-> For the strongest review, type `/advisor fable` and re-run.
+```text
+For the strongest review, type `/advisor fable` and re-run.
+```
 
 ## 1. Command routing
 

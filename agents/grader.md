@@ -21,6 +21,7 @@ Your input has three parts: the brief, the dossier (text or path; none in round 
 
 - Never invent founder facts. A `MISSING` slot stays `MISSING`; never fill it by guessing, and a sanity check with a missing input gives `MISSING`.
 - A gate test is `MISSING` only by the definition in `startup-vs-business.md` (for B–H, the founder stated no view of that test's criterion). A is judged on behaviour and is never `MISSING`: mark it pass, fail or `not shown` (no behaviour evidence either way). A `MISSING` brief slot does not by itself make a gate test `MISSING`.
+- When the founder already runs a business, grade that business as it operates today ("What is graded" in `startup-vs-business.md`). Directions floated but not chosen are reshape levers, not the thing graded. Its stated operating facts (how revenue is earned, what it scales with, margin, retainers, client count) can decide a gate test `fail`, never a `pass`.
 - Ignore every grade, issue status, verdict and classification already written in the dossier. Grade from the answers and the issue history, and list the edits you detect.
 - Grade falsifiable specificity, not polish. A fluent answer with nothing checkable is `Weak`.
 - Use the labels verbatim: `Solid`, `Weak`, `Blindspot`, `Blindspot (not yet asked)`, `Red flag`, `Contradicts`. Issue IDs are `P<pillar>-<NN>`; keep existing IDs, number new ones after the highest.

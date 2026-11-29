@@ -17,6 +17,8 @@ A good business is not a failure. When the answer is "not venture", call it an *
 
 Run every test. Judge the *mature* model, not the first wedge: manual work, a tiny first market and no revenue are normal early (anti-goal: killing future Airbnbs). Mark each of B–H pass, fail or `MISSING`. Mark A pass, fail or `not shown` (never `MISSING`).
 
+**What is graded.** When the founder already runs a business, the gate grades that business as it operates today. Its model is the mature model: hours billed after years of trading are not "manual work early". Directions the founder floats but has not chosen are not the thing graded; they are reshape levers, named in the memo and homework (for example "which product, sold to whom, without the team's hours"). A direction the founder has chosen is graded as the idea. A founder with no operating business, or whose only sales are early tests of the model they pitch (one paid weekend, a pilot), is graded on the idea they pitch.
+
 **Judging a test, and when it is `MISSING`** (tests B–H, at every stage; test A is below):
 - Judge each of B–H only on the founder's stated view *of that test's criterion*:
   - B: how big it gets;
@@ -27,6 +29,7 @@ Run every test. Judge the *mature* model, not the first wedge: manual work, a ti
   - G: who buys and how many, or who new would buy;
   - H: why usage persists, and what survives a copy or a better model.
 - A stated view is one tagged `[founder said]` or one the founder agreed to in chat (`[AI suggested in chat, founder agreed]`). An `[inferred]` view does not count.
+- For an operating business, the founder's stated operating facts (how revenue is earned, what it scales with, margin, retention or retainers, client count) are the founder's stated view of the criteria they bear on. They may decide a test `fail`: revenue bound to billable hours or custom work fails B (the ceiling), D and E (scaling); a services margin with no software leverage fails F. They never assemble a `pass` from fragments (next bullet). A test those facts do not decide stays `MISSING`.
 - No stated view of that criterion → the test is `MISSING`. Never build a pass from founder facts stated for other purposes: combining them into a conclusion the founder did not state is your argument, not theirs.
 - A stated view passes only if it is checkable: it names who buys (or who else), a count or a method to count where the test is about size (B, C, G), and the mechanism. A generic claim ("a $1.7T market", "a data moat", "everyone needs this") is stated but not checkable: mark it `fail`. A lever may still apply.
 - A checkable view is judged pass or fail on its reasoning and on the evidence that exists. Missing *proof* is not `MISSING`: it becomes an issue and homework, and the verdict caps in `grading.md` still apply.

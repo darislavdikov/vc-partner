@@ -2,7 +2,7 @@
 
 A veteran VC partner, as an AI skill. It reviews your startup idea over rounds: it tests the make-or-break questions top investors ask, tells you whether the idea is shaped like a venture-backed startup or a good business to bootstrap, and sharpens it round by round into an investor-ready dossier.
 
-It runs in Claude Code (as a plugin) and on claude.ai (as a skill upload). The ChatGPT desktop app (standalone skill) is a v1 target that has not been tested yet; see [ChatGPT](#chatgpt-desktop-app).
+It runs in Claude Code as a plugin, which is where it was tested. It also installs on claude.ai (skill upload) and in the ChatGPT desktop app (standalone skill), but neither has been tested yet; see [claude.ai](#claudeai) and [ChatGPT](#chatgpt-desktop-app).
 
 ## What it does
 
@@ -102,7 +102,7 @@ The command registers as `/vc-partner:vc-partner`; plain `/vc-partner` also work
    This writes `dist/vc-partner-portable.zip`. The ZIP is not committed to the repository; you build it.
 2. On claude.ai go to **Customize › Skills › + › Create skill › Upload a skill** and upload the ZIP.
 
-claude.ai has no verified `/vc-partner` command. Call it by name or in plain language: "vc-partner, review my idea", "vc-partner, round 2", "vc-partner status".
+claude.ai support has not been tested yet; please [report](https://github.com/darislavdikov/vc-partner/issues/new/choose) what works and what doesn't. claude.ai has no verified `/vc-partner` command. Call it by name or in plain language: "vc-partner, review my idea", "vc-partner, round 2", "vc-partner status".
 
 ### ChatGPT (desktop app)
 
@@ -158,7 +158,7 @@ If their current setup is below this recommendation, say so before the first run
 - **Not legal or financial advice.** The dossier is a structured critique of an idea, not advice on law, tax, securities or investing.
 - **Not a guarantee of funding.** A strong verdict means the thinking holds up against the questions investors ask. It does not mean anyone will invest.
 - **Research claims are cited and dated.** Investor views and data points come from public sources, listed with dates in `skills/vc-partner/references/sources.md`. They can go out of date.
-- **ChatGPT is untested.** No ChatGPT plan has been tested yet, and Business workspaces have a reported runtime issue.
+- **Only Claude Code is tested.** claude.ai has not been tested yet. No ChatGPT plan has been tested yet either, and Business workspaces have a reported runtime issue.
 - **Your idea stays with you.** No telemetry, and the skill needs no network calls. In Claude Code the dossier lives in your working directory. Your chosen AI platform still processes the conversation under its own terms.
 
 ## How it was tested

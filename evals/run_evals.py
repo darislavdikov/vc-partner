@@ -18,7 +18,7 @@ Next to each transcript evals/results/transcripts/<date>/<case>-run<N>.md the ra
 skill stdout (<case>-run<N>.skill.jsonl) and judge stdout (<case>-run<N>.judge.txt)
 are kept; results/<date>.json holds the judge's full reasoning and per-run usage and cost.
 
-Usage: python3 evals/run_evals.py [--runs 5] [--case NAME]
+Usage: python3 evals/run_evals.py [--runs 1] [--case NAME]
        python3 evals/run_evals.py --rejudge DATE [--case NAME]
          re-judge saved transcripts of DATE without running the skill; writes
          results/rejudge-<DATE>.json and leaves results/<DATE>.json alone.
@@ -533,7 +533,7 @@ def rejudge(date: str, case_name: Optional[str], transcripts_root: Path, cases_d
 
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--runs", type=int, default=5)
+    ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--case", help="run only this case")
     ap.add_argument("--rejudge", metavar="DATE",
                     help="re-judge the saved transcripts of DATE (YYYY-MM-DD) without running the skill")

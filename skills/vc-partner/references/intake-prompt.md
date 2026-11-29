@@ -40,7 +40,7 @@ What each pillar slot should capture:
 
 Output format:
 
-```
+~~~
 # Founder Brief: <idea name>
 
 Which idea: <the idea this brief covers, or "only one idea discussed">
@@ -130,7 +130,7 @@ Which idea: <the idea this brief covers, or "only one idea discussed">
 - **Shown to founder:** <today's date>
 - **Corrections made:** none yet
 - **Founder confirmed:** not yet
-```
+~~~
 
 Stage rules: "has revenue" if anyone pays, however little; "has users" if someone outside the team uses the product but nobody pays; "idea stage" if nobody outside the team uses a product; otherwise `MISSING`.
 

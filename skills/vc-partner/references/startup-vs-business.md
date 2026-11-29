@@ -72,10 +72,10 @@ Pick exactly one. Use the label verbatim.
    - any other deal-breaker (integrity, co-founder fracture, cap table/IP rot, can't build or sell v1, broken structural economics) → classify with the rules below; the verdict is still `Pivot / stop` (`grading.md`).
 2. No defined customer, or no problem the founder can describe without the solution → `Needs customer discovery`.
 3. The idea is defined, and one or more of B–H are `MISSING` (definition under Tests A–H). A `MISSING` test is neither a pass nor a fail: an unstated answer never moves an idea toward `Good business: bootstrap`. Classify on the judged B–H tests only, and use the first bullet that matches:
-   - Judged tests match rule 6 (a sound business with a judged fail that has no plausible lever, or with 4+ judged fails) → `Good business: bootstrap`.
-   - Judged tests match rule 7 (for example, only F and/or H fail, with no lever) → `Undetermined, need X`.
+   - Judged tests match rule 6 (a sound business with a judged fail that has no plausible lever, or with 4+ judged fails; not when the only judged fails are F and/or H) → `Good business: bootstrap`.
    - B or G is judged, and every judged fail has a lever that fits the founder's stated facts (0–3 judged fails) → `Venture-shaped if reshaped`. Never `Venture-shaped thesis` while any test is `MISSING`.
    - Neither B nor G is judged → `Undetermined, need X`. The founder has stated no view of how big it gets, and the partner must not supply one.
+   - Any other table → `Undetermined, need X` (rule 7), naming what would make the model sound or fixable (for example, only F and/or H fail, with no lever).
    - In every case, name the `MISSING` tests in the homework. They go first for `Undetermined, need X`, and right after the founder–capital fit question for the other classifications (see Test A). Don't fill gaps by guessing.
 4. All of A–H pass on the mature model → `Venture-shaped thesis`.
 5. 1–3 tests fail and a lever plausibly fixes each → `Venture-shaped if reshaped`.

@@ -72,10 +72,8 @@ In Claude Code the dossier is saved to `startup-dossier/dossier.md` and each rou
 
 ### Claude Code
 
-> **Placeholder:** the repository is not published yet. Replace `<owner>/vc-partner` with the real GitHub path once it exists.
-
 ```text
-/plugin marketplace add <owner>/vc-partner
+/plugin marketplace add darislavdikov/vc-partner
 /plugin install vc-partner
 ```
 

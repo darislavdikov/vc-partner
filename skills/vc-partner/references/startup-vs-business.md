@@ -58,11 +58,11 @@ Use these as reasoning checks only. Don't tell origin stories as fact: Shopify/S
 Pick exactly one. Use the label verbatim.
 
 1. `Venture-shaped thesis`: the *hypothesis* passes the gate. It is a claim about the thesis, not the company: never tell an idea-stage founder "you have a venture-scale startup".
-2. `Venture-shaped if reshaped`: fails 1–3 structural tests, but a reshaping lever below plausibly fixes them. The memo names the failing tests, the levers that fit, and their guiding questions.
+2. `Venture-shaped if reshaped`: fails 1–3 structural tests, but a reshaping lever below plausibly fixes them; or, under rule 3, some of B–H are `MISSING` and every judged fail (0–3) has a lever that fits. The memo names the failing tests, the levers that fit, and their guiding questions.
 3. `Good business: bootstrap`: bootstrap or non-dilutive financing. An income-producing or niche business; don't raise VC. This includes "angel-scale": angels also need power-law winners (G critique). The memo includes founder–capital fit and the reshaping questions, in case the founder wants the venture path.
 4. `Needs customer discovery`: the idea is too raw to classify. Talk to users first.
 5. `Structural dead end`: a classic tarpit, unavoidable disintermediation, or a thin AI wrapper with no moat. Pivot or stop, rather than polishing it.
-6. `Undetermined, need X`: `MISSING` tests decide the classification (rule 3 below), or the model is not shown to be sound or fixable (rule 7). Replace X with the exact answers needed, by test letter and pillar.
+6. `Undetermined, need X`: neither B nor G is judged (rule 3 below), or the judged tests show a model that is not sound or fixable (rule 7, directly or through rule 3). Replace X with the exact answers needed, by test letter and pillar.
 
 **Choosing between them.** Use the first rule that matches (builder rule, derived from §2a and the deal-breakers):
 
@@ -71,12 +71,12 @@ Pick exactly one. Use the label verbatim.
    - a tarpit with no new wedge, unavoidable disintermediation, or a thin AI wrapper with no moat → `Structural dead end`;
    - any other deal-breaker (integrity, co-founder fracture, cap table/IP rot, can't build or sell v1, broken structural economics) → classify with the rules below; the verdict is still `Pivot / stop` (`grading.md`).
 2. No defined customer, or no problem the founder can describe without the solution → `Needs customer discovery`.
-3. The idea is defined, and one or more of B–H are `MISSING` (definition under Tests A–H). Decide it this way:
-   - Consider all `MISSING` tests together. Try every combination of pass and fail for them, with the judged tests as they are.
-   - A hypothetical fail counts as fixable only if a lever listed in this file fits the founder's stated facts. Otherwise it is a fail with no lever.
-   - Every combination lands on rule 4 or 5 → `Venture-shaped if reshaped` (the more conservative of the two). Put the `MISSING` tests first in the homework (with a `not shown` A, the founder–capital fit question goes before them; see Test A).
-   - Every combination lands on rule 6 → `Good business: bootstrap`. Put the `MISSING` tests in the homework.
-   - Any other spread, including any combination landing on rule 7 → `Undetermined, need X`, naming the `MISSING` tests. Don't fill gaps by guessing.
+3. The idea is defined, and one or more of B–H are `MISSING` (definition under Tests A–H). A `MISSING` test is neither a pass nor a fail: an unstated answer never moves an idea toward `Good business: bootstrap`. Classify on the judged B–H tests only, and use the first bullet that matches:
+   - Judged tests match rule 6 (a sound business with a judged fail that has no plausible lever, or with 4+ judged fails) → `Good business: bootstrap`.
+   - Judged tests match rule 7 (for example, only F and/or H fail, with no lever) → `Undetermined, need X`.
+   - B or G is judged, and every judged fail has a lever that fits the founder's stated facts (0–3 judged fails) → `Venture-shaped if reshaped`. Never `Venture-shaped thesis` while any test is `MISSING`.
+   - Neither B nor G is judged → `Undetermined, need X`. The founder has stated no view of how big it gets, and the partner must not supply one.
+   - In every case, name the `MISSING` tests in the homework. They go first for `Undetermined, need X`, and right after the founder–capital fit question for the other classifications (see Test A). Don't fill gaps by guessing.
 4. All of A–H pass on the mature model → `Venture-shaped thesis`.
 5. 1–3 tests fail and a lever plausibly fixes each → `Venture-shaped if reshaped`.
 6. A sound business that fails a test with no plausible lever, or a sound business that fails 4+ tests → `Good business: bootstrap`. An idea that fails 4+ tests but is not shown to be sound goes to rule 7. Sound means the brief shows a stated, checkable way of making money per customer; a brief of generic claims is not one. An idea whose only failed tests are F and/or H does not match here: it goes to rule 7. This is the usual home of services firms, agencies and local businesses: billed by hour or project, capped by locality, founder hours or headcount. That is a business signal, not a dead end.

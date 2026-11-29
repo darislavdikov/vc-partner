@@ -1,0 +1,47 @@
+name: Bad review
+description: The partner gave an unfair verdict, invented a fact, missed something or asked the wrong question.
+labels: ["bad-review"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks! Please don't paste a real founder's confidential details. Describe the pattern or use a made-up example."
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where did you run it?
+      options: [Claude Code, claude.ai, ChatGPT desktop app, Other]
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and setup
+      placeholder: "e.g. Opus 5.5, effort high, /advisor fable"
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options:
+        - Wrong classification or verdict
+        - Invented a fact the founder didn't say
+        - Missed an obvious problem
+        - Asked a useless or repeated question
+        - Tone was belittling or flattering
+        - Output format broken
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: excerpt
+    attributes:
+      label: The smallest excerpt that shows it
+      description: The founder's input and the partner's reply. Trim it to what matters.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What a good partner would have done
+    validations:
+      required: true

@@ -1,0 +1,38 @@
+name: Rule or question suggestion
+description: Propose a new or changed rule, question, red flag or source.
+labels: ["rule-suggestion"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part?
+      options:
+        - Pillars and questions (checklist.md)
+        - Grading and verdicts (grading.md)
+        - Startup vs business gate (startup-vs-business.md)
+        - Red flags
+        - Consistency rules
+        - Partner voice and tone
+        - Sources
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should change?
+      description: The rule or question as you'd write it, in plain language.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why do top investors work this way?
+      description: Link at least one public source and give its date.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: An example idea where it would change the outcome
+      description: Made up is fine. This is how we'd turn it into an eval case.

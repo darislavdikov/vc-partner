@@ -1,0 +1,24 @@
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - name: Lint the skill
+        run: python3 tools/lint_skill.py skills/vc-partner
+      - name: Build the portable ZIP
+        run: python3 tools/build.py
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests

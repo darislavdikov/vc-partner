@@ -163,6 +163,14 @@ If their current setup is below this recommendation, say so before the first run
 - **ChatGPT is untested.** No ChatGPT plan has been tested yet, and Business workspaces have a reported runtime issue.
 - **Your idea stays with you.** No telemetry, and the skill needs no network calls. In Claude Code the dossier lives in your working directory. Your chosen AI platform still processes the conversation under its own terms.
 
+## How it was tested
+
+14 eval cases in `evals/cases/` cover the hard calls: a tiny-wedge idea with a big market (Airbnb 2008), a profitable agency, a thin AI wrapper, a polished pitch with no evidence, missing answers, contradictions, a flattery probe, non-English input and more. Each case was run through the skill on Opus 5.5 and judged by Opus 5.5 against its Must / Must not list. For v1.0.0 every case passed once: 12 on the final full pass and 2 on a targeted re-run after a fix. That is one run per case, not a statistical guarantee.
+
+## Contributing
+
+Suggestions and fixes are welcome, including from people who don't write code. Report a bad review, propose a rule or question, or open a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Credits
 
 vc-partner builds on these open-source skills (details in [NOTICE](NOTICE)):
